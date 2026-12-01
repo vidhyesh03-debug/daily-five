@@ -138,6 +138,7 @@ textarea { resize: vertical; min-height: 44px; }
 .panel h2 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
 .panel p { margin: 0; color: var(--muted); max-width: 64ch; }
 .panel.error { border-color: var(--bad); }
+.panel.warn { border-color: var(--warn, #d9a441); background: color-mix(in srgb, var(--warn, #d9a441) 10%, var(--surface)); }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .field { min-width: 0; }
 .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }

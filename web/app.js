@@ -356,6 +356,15 @@
         el("span", {}, el("b", { text: String(applied) }), " applied so far"),
         h.last_fetch ? el("span", { text: "Updated " + fmtDate(h.last_fetch, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) }) : null),
     ];
+    if (h.alerts?.needs_attention) {
+      const go = el("button", { class: "btn primary", type: "button", text: "Turn alerts back on" });
+      go.addEventListener("click", () => { location.hash = "profile"; });
+      kids.splice(1, 0, el("div", { class: "panel warn", role: "status" },
+        el("h2", { text: "Morning alerts have stopped" }),
+        el("p", { text: "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). It takes one tap to fix." }),
+        go));
+      healAlerts();
+    }
     if (!h.has_resume) kids.push(el("p", { class: "hint", text: "You're browsing without a resume, so jobs aren't scored. Add one in Profile any time for fit scores." }));
     for (const p of h.picks || []) kids.push(jobRow(p, { rank: p.rank, pickId: p.pick_id }));
     if (!(h.picks || []).length) kids.push(el("p", { class: "empty", text:
@@ -756,6 +765,25 @@
   function deviceName() {
     const ua = navigator.userAgent;
     return /iphone|ipad/i.test(ua) ? "iPhone" : /android/i.test(ua) ? "Android" : /mac/i.test(ua) ? "Mac" : /windows/i.test(ua) ? "Windows" : "Computer";
+  }
+  // If alerts stopped reaching this device but the browser still allows notifications, sign up again quietly.
+  let healTried = false;
+  async function healAlerts() {
+    if (healTried) return;
+    healTried = true;
+    try {
+      if (window.Capacitor || !pushSupported() || location.protocol !== "https:") return;
+      if (isIOS() && !isStandalone()) return;
+      if (Notification.permission !== "granted") return;
+      const reg = await navigator.serviceWorker.ready;
+      const old = await reg.pushManager.getSubscription();
+      if (old) await old.unsubscribe();
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(CFG.vapidPublicKey) });
+      await rpc("app_save_push_subscription", { p: sub.toJSON(), p_device: deviceName() });
+      state.home = await rpc("app_home");
+      renderToday();
+      toast("Morning alerts are working again");
+    } catch { /* the banner stays so the person can fix it by hand */ }
   }
   function alertsPanel(s) {
     const box = el("div", { class: "panel", id: "alerts" }, el("h2", { text: "Morning alerts" }),
