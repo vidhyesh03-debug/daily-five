@@ -356,7 +356,7 @@
         el("span", {}, el("b", { text: String(applied) }), " applied so far"),
         h.last_fetch ? el("span", { text: "Updated " + fmtDate(h.last_fetch, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) }) : null),
     ];
-    if (h.alerts?.needs_attention) {
+    if (h.alerts?.needs_attention && !CFG.local) {
       const go = el("button", { class: "btn primary", type: "button", text: "Turn alerts back on" });
       go.addEventListener("click", () => { location.hash = "profile"; });
       kids.splice(1, 0, el("div", { class: "panel warn", role: "status" },
@@ -798,6 +798,10 @@
     }
     if (isIOS() && !isStandalone()) {
       say("On iPhone, alerts work once Daily Five is on your Home Screen: in Safari tap Share → Add to Home Screen, open it from there, then come back here.");
+      return box;
+    }
+    if (CFG.local) {
+      say("On this PC copy, alerts come as a Windows notification from the Daily Five window when new picks are ready. Keep that window open (it can be minimised).");
       return box;
     }
     if (!pushSupported() || location.protocol !== "https:") {
