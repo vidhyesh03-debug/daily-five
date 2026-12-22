@@ -3,7 +3,7 @@
   "appName": "FitFive",
   "webDir": "web",
   "server": {
-    "url": "https://vidhyesh03-debug.github.io/daily-five/",
+    "url": "https://fitfive-jobs.pages.dev/",
     "cleartext": false
   }
 }

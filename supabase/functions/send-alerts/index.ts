@@ -11,7 +11,7 @@ const db = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   { auth: { persistSession: false } },
 );
-const APP_URL = "https://vidhyesh03-debug.github.io/daily-five/";
+const APP_URL = "https://fitfive-jobs.pages.dev/";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

@@ -2,7 +2,8 @@
 
 Five jobs that fit you, every morning. Invite-only. (Formerly "Daily Five".)
 
-- **Use it:** https://vidhyesh03-debug.github.io/daily-five/ (works on phone and laptop; on a phone use "Add to Home screen")
+- **Use it:** https://fitfive-jobs.pages.dev/ (works on phone and laptop; on a phone use "Add to Home screen").
+  The old address https://vidhyesh03-debug.github.io/daily-five/ still works for now.
 - **Android app:** https://github.com/vidhyesh03-debug/daily-five/releases/latest/download/daily-five.apk
 
 ## How it fits together
