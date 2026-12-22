@@ -1,4 +1,4 @@
-// Daily Five: phone + laptop app. Every data call goes through the app_* database functions,
+// FitFive (formerly Daily Five): phone + laptop app. Every data call goes through the app_* database functions,
 // which only ever return or change the signed-in person's own data.
 (() => {
   "use strict";
@@ -366,7 +366,7 @@
         el("h2", { text: "Morning alerts have stopped" }),
         el("p", { text: canFixHere
           ? "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). It takes one tap to fix."
-          : "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). To fix it, open Daily Five on your phone, go to Profile and tap \"Turn on morning alerts\"." }),
+          : "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). To fix it, open FitFive on your phone, go to Profile and tap \"Turn on morning alerts\"." }),
         go));
       healAlerts();
     }
@@ -802,11 +802,11 @@
       return box;
     }
     if (isIOS() && !isStandalone()) {
-      say("On iPhone, alerts work once Daily Five is on your Home Screen: in Safari tap Share → Add to Home Screen, open it from there, then come back here.");
+      say("On iPhone, alerts work once FitFive is on your Home Screen: in Safari tap Share → Add to Home Screen, open it from there, then come back here.");
       return box;
     }
     if (CFG.local) {
-      say("On this PC copy, alerts come as a Windows notification from the Daily Five window when new picks are ready. Keep that window open (it can be minimised).");
+      say("On this PC copy, alerts come as a Windows notification from the FitFive window when new picks are ready. Keep that window open (it can be minimised).");
       return box;
     }
     if (!pushSupported() || location.protocol !== "https:") {
@@ -879,7 +879,7 @@
 
   // ---------- Owner: invites ----------
   function shareText(email, code) {
-    return `You're invited to Daily Five, an app that picks five jobs for you every morning.\n\n` +
+    return `You're invited to FitFive, an app that picks five jobs that fit you, every morning.\n\n` +
       `1. Open ${CFG.appUrl}\n` +
       `   iPhone: open it in Safari, tap Share, then "Add to Home Screen"\n` +
       `   Android: install the app from ${CFG.apkUrl}\n` +

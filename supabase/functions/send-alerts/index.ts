@@ -1,4 +1,4 @@
-// Sends Daily Five alerts as web push notifications (iPhone home-screen app, Android Chrome, laptops).
+// Sends FitFive alerts as web push notifications (iPhone home-screen app, Android Chrome, laptops).
 //   POST {}              -> morning run: everyone whose local time is 7-11 am and hasn't had today's alert
 //   POST {"mode":"test"} -> sends a test alert to the signed-in caller's own devices
 // The schedule calls the morning run hourly; the app's "Send a test alert" button calls test mode.
@@ -61,7 +61,7 @@ function morningPayload(a: Due): Payload {
     // no picks today: say so, and point at what's still open
     const open = a.open ?? 0;
     return {
-      title: "Daily Five: no new picks today",
+      title: "FitFive: no new picks today",
       body: open ? `${open} matching role${open === 1 ? " is" : "s are"} still open. Tap to browse them, or check back tomorrow.`
                  : "Nothing new matched your roles overnight. We'll keep looking.",
       url: `${APP_URL}#jobs`,
@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
     if (error) return json({ error: error.message }, 500);
     if (!devices?.length) return json({ sent: 0, message: "No devices have alerts turned on" });
     const r = await sendTo(devices, {
-      title: "Daily Five alerts are on",
+      title: "FitFive alerts are on",
       body: "Each morning you'll get your top pick here. Tap an alert to open the job.",
       url: `${APP_URL}#today`, tag: "daily-five-test",
     });

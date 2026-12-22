@@ -1,7 +1,7 @@
-// Daily Five background helper:
+// FitFive background helper:
 //  * keeps the app shell available offline (network first, so updates arrive as soon as you're online)
 //  * shows morning alerts and opens the right job when one is tapped
-const CACHE = "daily-five-v4";
+const CACHE = "daily-five-v5";
 const SHELL = ["./", "index.html", "app.js", "config.js", "vendor/supabase.js", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Daily Five", {
+  e.waitUntil(self.registration.showNotification(d.title || "FitFive", {
     body: d.body || "Your picks for today are ready.",
     icon: "icons/icon-192.png",
     badge: "icons/icon-192.png",

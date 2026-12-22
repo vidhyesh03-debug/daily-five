@@ -1,7 +1,7 @@
 {
   "name": "daily-five",
   "private": true,
-  "description": "Daily Five: five jobs worth applying to, every morning. Android wrapper for the web app.",
+  "description": "FitFive: five jobs that fit you, every morning. Android wrapper for the web app.",
   "devDependencies": {
     "@capacitor/android": "6.2.0",
     "@capacitor/cli": "6.2.0",

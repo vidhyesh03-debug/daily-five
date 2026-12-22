@@ -1,7 +1,7 @@
 {
-  "name": "Daily Five",
-  "short_name": "Daily Five",
-  "description": "Five jobs worth applying to, every morning.",
+  "name": "FitFive Jobs",
+  "short_name": "FitFive",
+  "description": "Five jobs that fit you, every morning.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -6,14 +6,14 @@
 <!-- Only this site's own files may run, and data may only go to this app's Supabase project. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://njqkriltfipnvrzvqqze.supabase.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Daily Five</title>
-<meta name="description" content="Five jobs worth applying to, every morning.">
+<title>FitFive</title>
+<meta name="description" content="Five jobs that fit you, every morning.">
 <meta name="theme-color" content="#14201c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Daily Five">
+<meta name="apple-mobile-web-app-title" content="FitFive">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +188,7 @@ details.sector[open] > summary::after { transform: rotate(90deg); }
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <h1>Daily <span>Five</span></h1>
+      <h1>Fit<span>Five</span></h1>
       <div class="who" id="who" hidden><span class="email" id="who-email"></span><button class="linkish" id="signout" type="button">Sign out</button></div>
     </div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>
@@ -207,7 +207,7 @@ details.sector[open] > summary::after { transform: rotate(90deg); }
     <section id="view-auth" hidden>
       <form class="panel auth" id="auth-form" novalidate>
         <h2 id="auth-title">Sign in</h2>
-        <p id="auth-sub">Five jobs worth applying to, every morning.</p>
+        <p id="auth-sub">Five jobs that fit you, every morning.</p>
         <div class="seg" role="group" aria-label="Sign in or create account">
           <button type="button" id="mode-signin" aria-pressed="true">I have an account</button>
           <button type="button" id="mode-signup" aria-pressed="false">First time here</button>

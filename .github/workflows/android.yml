@@ -22,7 +22,7 @@ jobs:
           java-version: 17
       - run: npm install
       - run: npx cap add android
-      - name: Use the Daily Five icon
+      - name: Use the FitFive icon
         run: |
           RES=android/app/src/main/res
           rm -rf $RES/mipmap-anydpi-v26
@@ -56,10 +56,10 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Daily Five for Android
+          name: FitFive for Android
           make_latest: true
           files: daily-five.apk
           body: |
             Download daily-five.apk on your Android phone and open it to install.
             If Android asks, allow your browser to "install unknown apps".
-            The app always shows the latest version of Daily Five; you only need a new APK if the app's icon or name changes.
+            The app always shows the latest version of FitFive; you only need a new APK if the app's icon or name changes.

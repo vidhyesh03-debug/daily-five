@@ -1,4 +1,4 @@
-// Daily Five: shows the web app on this PC at http://127.0.0.1:5173
+// FitFive: shows the web app on this PC at http://127.0.0.1:5173
 // The app itself talks to the online Supabase database (address in web/config.js).
 // Only this PC can open the page: it listens on 127.0.0.1 and accepts only its own address.
 import fs from "node:fs";
@@ -31,11 +31,11 @@ const server = http.createServer((req, res) => {
 });
 
 server.on("error", (e) => {
-  console.error(e.code === "EADDRINUSE" ? `\nPort ${PORT} is in use. Daily Five is probably already open in another window.\n` : e.message);
+  console.error(e.code === "EADDRINUSE" ? `\nPort ${PORT} is in use. FitFive is probably already open in another window.\n` : e.message);
   process.exit(1);
 });
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Daily Five is open at ${URL_}  (only this PC can reach it)`);
+  console.log(`FitFive is open at ${URL_}  (only this PC can reach it)`);
   console.log("Keep this window open while you use it. Close it when you're done.");
   if (!process.env.DF_NO_BROWSER) spawn("cmd", ["/c", "start", "", URL_], { stdio: "ignore", detached: true, windowsHide: true }).on("error", () => {}).unref();
 });
