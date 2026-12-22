@@ -420,6 +420,22 @@
         go));
       healAlerts();
     }
+    let guideSeen = true;
+    try { guideSeen = !!localStorage.getItem("ff:guide-seen"); } catch {}
+    if (!guideSeen) {
+      const open = el("button", { class: "btn primary", type: "button", text: "Show me around" });
+      const later = el("button", { class: "btn ghost", type: "button", text: "Not now" });
+      const card = el("div", { class: "card soft" },
+        el("div", { class: "card-head" }, icon("sparkle"), el("div", {}, el("h3", { text: "New to FitFive?" }),
+          el("span", { class: "hint", text: "A one-minute guide to picks, Skip, the Tracker and more. You can open it any time from Guide at the top." }))),
+        el("div", { class: "actions" }, open, later));
+      open.addEventListener("click", () => { location.hash = "guide"; });
+      later.addEventListener("click", () => {
+        try { localStorage.setItem("ff:guide-seen", "1"); } catch {}
+        card.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 250, fill: "forwards" }).finished.then(() => card.remove());
+      });
+      kids.push(card);
+    }
     if (!h.has_resume) {
       const add = el("button", { class: "inline-link", type: "button", text: "Add your resume" });
       add.addEventListener("click", () => { location.hash = "resume"; });
@@ -1029,7 +1045,8 @@
       `   iPhone: open it in Safari, tap Share, then "Add to Home Screen"\n` +
       `   Android: install the app from ${CFG.apkUrl}\n` +
       `2. Tap “First time here”\n3. Email: ${email}\n   Choose a password\n   Invite code: ${code}\n\n` +
-      `A resume is optional. Without one you'll still see which companies are hiring for your roles.`;
+      `A resume is optional. Without one you'll still see which companies are hiring for your roles.\n` +
+      `Need help? Tap "Guide" at the top of the app.`;
   }
   function renderAdmin() {
     const a = state.admin;
@@ -1110,9 +1127,11 @@
   function route() {
     if (!state.me?.member) return;
     let view = location.hash.slice(1);
+    if (view === "guide") { openGuide(); return; }
     const m = /^job-(\d+)$/.exec(view);           // opened from a morning alert
     if (m) { state.focusJob = Number(m[1]); view = "jobs"; }
     if (!VIEWS.includes(view)) view = state.me.configured ? "today" : "profile";
+    guideFrom = null; $("help-btn").removeAttribute("aria-current");
     if (!state.me.configured && !["profile", "privacy"].includes(view)) view = "profile";
     if (view === "today" && state.view !== "today") { state.animateToday = true; state.todaySeen = null; }
     state.view = view;
@@ -1123,6 +1142,32 @@
     load(view, view === "today");
   }
   window.addEventListener("hashchange", route);
+
+  // ---------- Guide: works signed in or out, needs no data ----------
+  let guideFrom = null;
+  function openGuide() {
+    try { localStorage.setItem("ff:guide-seen", "1"); } catch {}
+    if (!guideFrom) guideFrom = state.me?.member ? (state.view && state.view !== "guide" ? state.view : "today") : "auth";
+    showOnly("view-guide");
+    $("help-btn").setAttribute("aria-current", "page");
+    for (const v of VIEWS) $("tab-" + v).setAttribute("aria-selected", "false");
+    window.scrollTo({ top: 0 });
+    animateIn(document.querySelector("#view-guide .guide"));
+  }
+  function closeGuide() {
+    const back = guideFrom; guideFrom = null;
+    $("help-btn").removeAttribute("aria-current");
+    if (back === "auth" || !state.me?.member) { showOnly("view-auth"); return; }
+    state.view = null;
+    if (location.hash === "#" + back) route(); else location.hash = back;
+  }
+  $("help-btn").addEventListener("click", () => {
+    if (!$("view-guide").hidden) return closeGuide();
+    if (state.me?.member) { if (location.hash === "#guide") openGuide(); else location.hash = "guide"; }
+    else openGuide();
+  });
+  $("auth-guide").addEventListener("click", openGuide);
+  $("guide-back").addEventListener("click", closeGuide);
 
   // ---------- actions ----------
   function patchJob(u) {

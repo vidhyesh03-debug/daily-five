@@ -27,10 +27,13 @@
 
 <header class="top">
   <a class="brand" href="#today" aria-label="FitFive home"><span class="logo" aria-hidden="true">5</span><span class="word">Fit<b>Five</b></span></a>
+  <div class="top-right">
+  <button class="help-btn" id="help-btn" type="button" aria-label="How to use FitFive"><span aria-hidden="true">?</span><b>Guide</b></button>
   <div class="who" id="who" hidden>
     <span class="avatar" id="who-avatar" aria-hidden="true"></span>
     <span class="email" id="who-email"></span>
     <button class="linkish" id="signout" type="button">Sign out</button>
+  </div>
   </div>
 </header>
 
@@ -94,6 +97,7 @@
           <div class="hint">From the person who invited you. It only works with the email they invited.</div></div>
         <div class="formerr" id="auth-error" role="alert"></div>
         <button class="btn primary wide" type="submit" id="auth-submit">Sign in</button>
+        <button class="linkish center" type="button" id="auth-guide">New here? See how FitFive works →</button>
       </form>
     </div>
   </section>
@@ -148,6 +152,47 @@
   <section id="view-privacy" hidden>
     <div class="page-head"><h2>Your data &amp; privacy</h2><p class="muted">What we keep, who can see it, and how to take it all back.</p></div>
     <div class="stack narrow" id="privacy-body"></div>
+  </section>
+
+  <section id="view-guide" hidden>
+    <div class="page-head"><button class="linkish back" id="guide-back" type="button">← Back</button>
+      <h2>How to use FitFive</h2><p class="muted">Everything you need in one minute.</p></div>
+    <div class="stack narrow guide">
+      <div class="card">
+        <div class="card-head"><span class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>What FitFive does</h3></div>
+        <p>Every night FitFive checks hundreds of company career pages for roles that match your city and job titles. By 7 am you get the <b>five best matches</b>, ready to apply.</p>
+      </div>
+      <div class="card">
+        <h3>Get started</h3>
+        <ol class="guide-steps">
+          <li><b>Open the app.</b> Save it to your phone: on iPhone, Safari → Share → “Add to Home Screen”; on Android, Chrome → ⋮ → “Install app”.</li>
+          <li><b>Create your account.</b> Tap “First time here”, use the email you were invited with, pick a password and enter your invite code.</li>
+          <li><b>Set your profile.</b> Add your city and the job titles you want, then tap “Save and see my jobs”.</li>
+          <li><b>Check in each morning.</b> Fresh picks arrive after 7 am.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>The tabs</h3>
+        <dl class="guide-tabs">
+          <div><dt>☀ Today</dt><dd>Your five picks, best first. <b>Open posting</b> to apply, <b>Save</b> or <b>Mark applied</b> to track it. <b>Skip</b> one and a new company takes its place (up to 2 a day).</dd></div>
+          <div><dt>💼 Jobs</dt><dd>Every matching role, grouped by sector. Search, filter by city or remote, and ★ star companies you like.</dd></div>
+          <div><dt>📋 Tracker</dt><dd>Everything you saved or applied to. Update the status and keep notes.</dd></div>
+          <div><dt>📄 Resume</dt><dd>Optional. Add a PDF or Word file for a fit score out of 100 on every job. It's read on your device, never uploaded.</dd></div>
+          <div><dt>🔔 Alerts</dt><dd>One morning notification with your top pick.</dd></div>
+          <div><dt>🛡 Privacy</dt><dd>What's stored, who can see it, and a one-tap “erase my data”.</dd></div>
+          <div><dt>👤 Profile</dt><dd>Change your city, job titles or experience, or follow a company.</dd></div>
+        </dl>
+      </div>
+      <div class="card soft">
+        <h3>Tips</h3>
+        <ul class="guide-tips">
+          <li>Use specific job titles: “account executive, customer success” beats “sales”.</li>
+          <li>The <b>Fit</b> ring shows how well a job matches you: green is a strong fit.</li>
+          <li>No resume? You still get daily picks, just without fit scores.</li>
+          <li>Only you can see your profile, resume and applications. Nothing is sent to employers.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="view-profile" hidden>
