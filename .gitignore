@@ -2,3 +2,7 @@ node_modules/
 android/
 *.jks
 *.keystore
+# PC-only: downloaded tools (Node, Supabase CLI, Git) and their settings
+tools/
+.env
+*.env

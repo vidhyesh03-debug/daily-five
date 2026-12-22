@@ -356,12 +356,17 @@
         el("span", {}, el("b", { text: String(applied) }), " applied so far"),
         h.last_fetch ? el("span", { text: "Updated " + fmtDate(h.last_fetch, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) }) : null),
     ];
-    if (h.alerts?.needs_attention) {
-      const go = el("button", { class: "btn primary", type: "button", text: "Turn alerts back on" });
-      go.addEventListener("click", () => { location.hash = "profile"; });
+    if (h.alerts?.needs_attention && !CFG.local) {
+      // Alerts can only be switched on from a secure (https) copy of the app, such as the one on your phone.
+      // On the PC copy (http://127.0.0.1) say where to fix it instead of offering a button that can't work.
+      const canFixHere = location.protocol === "https:" && !window.Capacitor;
+      const go = canFixHere ? el("button", { class: "btn primary", type: "button", text: "Turn alerts back on" }) : null;
+      go?.addEventListener("click", () => { location.hash = "profile"; });
       kids.splice(1, 0, el("div", { class: "panel warn", role: "status" },
         el("h2", { text: "Morning alerts have stopped" }),
-        el("p", { text: "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). It takes one tap to fix." }),
+        el("p", { text: canFixHere
+          ? "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). It takes one tap to fix."
+          : "Your phone is no longer receiving them (this happens after a phone update or clearing browser data). To fix it, open Daily Five on your phone, go to Profile and tap \"Turn on morning alerts\"." }),
         go));
       healAlerts();
     }
@@ -798,6 +803,10 @@
     }
     if (isIOS() && !isStandalone()) {
       say("On iPhone, alerts work once Daily Five is on your Home Screen: in Safari tap Share → Add to Home Screen, open it from there, then come back here.");
+      return box;
+    }
+    if (CFG.local) {
+      say("On this PC copy, alerts come as a Windows notification from the Daily Five window when new picks are ready. Keep that window open (it can be minimised).");
       return box;
     }
     if (!pushSupported() || location.protocol !== "https:") {
