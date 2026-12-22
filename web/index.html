@@ -8,7 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <title>FitFive</title>
 <meta name="description" content="Five jobs that fit you, every morning.">
-<meta name="theme-color" content="#14201c">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -17,198 +18,72 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
-<style>
-/* Layout: a sales call sheet. Ranked rows, the fit score in the right margin, actions under each row. */
-:root {
-  --bg: #f3f5f2; --surface: #ffffff; --sunk: #e9ede8; --ink: #14201c; --muted: #5a6762; --line: #d9e0dc;
-  --accent: #d98e04; --accent-ink: #7f5200; --accent-soft: #fbedcc;
-  --good: #1e7a4c; --good-soft: #dcf1e4; --bad: #b3261e; --bad-soft: #f8dedb; --focus: #1b6fd6;
-  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --radius: 14px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1412; --surface: #161f1c; --sunk: #1d2824; --ink: #e6eeea; --muted: #9aa8a2; --line: #2a3632;
-    --accent: #f2a93b; --accent-ink: #f7c46c; --accent-soft: #3a2c10;
-    --good: #5cc98f; --good-soft: #143425; --bad: #f08a80; --bad-soft: #3d1c19; --focus: #7db2ff;
-    color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
-       padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-[hidden] { display: none !important; }
-a { color: inherit; }
-button, select, input, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-
-.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; flex-direction: column; gap: 10px; padding-block: 14px 0; }
-.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
-.brand h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1; }
-.brand h1 span { color: var(--accent); }
-.who { font-size: 0.8rem; color: var(--muted); text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
-.who .email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52vw; }
-.tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: -6px; }
-.tab { border: 0; background: none; padding: 10px 12px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.tab .n { font-family: var(--font-data); font-size: 0.75rem; margin-left: 4px; color: var(--muted); }
-main .wrap { padding-block: 18px 48px; }
-main section { display: flex; flex-direction: column; gap: 16px; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
-.btn:hover { border-color: var(--muted); }
-.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn.on { background: var(--good-soft); border-color: var(--good); color: var(--good); }
-.btn.ghost { background: none; border-color: transparent; color: var(--muted); }
-.btn.danger { color: var(--bad); border-color: var(--bad); background: none; }
-.btn[disabled] { opacity: 0.55; cursor: progress; }
-.linkish { border: 0; background: none; padding: 2px; color: var(--muted); cursor: pointer; text-decoration: underline; font-size: 0.8rem; }
-
-.strip { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.88rem; color: var(--muted); }
-.strip b { font-family: var(--font-data); color: var(--ink); font-weight: 700; }
-.lede { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; text-wrap: balance; }
-.list { display: flex; flex-direction: column; gap: 12px; }
-#view-today .list, #view-applied .list, .narrow { max-width: 780px; width: 100%; }
-
-.job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; }
-.job.dim { opacity: 0.55; }
-.job.norank { grid-template-columns: 1fr auto; }
-.job.norank .rank { display: none; }
-.rank { grid-row: 1 / span 2; font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); min-width: 1.2ch; }
-.co-line { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted); }
-.co-line .co { font-weight: 600; color: var(--ink); }
-.star { border: 0; background: none; cursor: pointer; font-size: 1.05rem; line-height: 1; padding: 2px; color: var(--line); }
-.star[aria-pressed="true"] { color: var(--accent); }
-.fit { grid-row: 1 / span 2; grid-column: -2; text-align: center; min-width: 54px; padding: 6px 8px; border-radius: 10px; background: var(--sunk); align-self: start; }
-.fit b { display: block; font-family: var(--font-data); font-size: 1.35rem; line-height: 1.1; }
-.fit small { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.fit.good { background: var(--good-soft); } .fit.good b { color: var(--good); }
-.fit.ok { background: var(--accent-soft); } .fit.ok b { color: var(--accent-ink); }
-.title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; text-wrap: balance; min-width: 0; overflow-wrap: anywhere; }
-.body { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; min-width: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--sunk); color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.chip.status { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
-.chip.status.applied, .chip.status.interviewing, .chip.status.offer { background: var(--good-soft); color: var(--good); }
-.chip.status.rejected, .chip.status.withdrawn, .chip.status.archived { background: var(--bad-soft); color: var(--bad); }
-.chip.warn { background: var(--bad-soft); color: var(--bad); }
-.chip.good { background: var(--good-soft); color: var(--good); }
-.chip.stretch { background: var(--accent-soft); color: var(--accent-ink); }
-.snippet { margin: 0; color: var(--ink); max-width: 68ch; font-size: 0.93rem; }
-.btn.info { padding-inline: 12px; }
-dialog#job-dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink);
-  width: min(680px, calc(100% - 24px)); max-height: calc(100% - 48px); padding: 0; }
-dialog#job-dialog::backdrop { background: rgba(10, 16, 14, 0.55); }
-#job-dialog-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
-#job-dialog-body h2 { margin: 0; }
-.jd-section h4 { margin: 0 0 6px; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.jd-section ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
-.jd-section p { margin: 0; }
-.summary { margin: 0; max-width: 68ch; }
-details { font-size: 0.9rem; }
-details summary { cursor: pointer; color: var(--muted); font-weight: 600; }
-.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 20px; margin-top: 8px; }
-.why h4 { margin: 0 0 4px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.why ul { margin: 0; padding-left: 18px; }
-.by { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-.app-tools { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 8px; align-items: start; }
-.app-tools label, .field label, .field .label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; font-weight: 600; }
-select, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="url"], input[type="search"], textarea {
-  width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 9px 11px; min-height: 42px; }
-textarea { resize: vertical; min-height: 44px; }
-.history { font-size: 0.8rem; color: var(--muted); font-family: var(--font-data); }
-.group-h { margin: 8px 0 0; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-
-.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; min-height: 36px; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.search { flex: 1 1 200px; min-width: 0; }
-
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-.panel h2 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
-.panel p { margin: 0; color: var(--muted); max-width: 64ch; }
-.panel.error { border-color: var(--bad); }
-.panel.warn { border-color: var(--warn, #d9a441); background: color-mix(in srgb, var(--warn, #d9a441) 10%, var(--surface)); }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.field { min-width: 0; }
-.hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-.choice { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
-.choice input { margin-top: 4px; }
-.choice b { display: block; }
-.choice span { color: var(--muted); font-size: 0.88rem; }
-.formerr { color: var(--bad); font-size: 0.88rem; min-height: 1em; }
-.codebox { font-family: var(--font-data); font-size: 1.4rem; letter-spacing: 0.15em; padding: 10px 14px; background: var(--sunk); border-radius: 10px; display: inline-block; }
-.share { white-space: pre-wrap; font-size: 0.85rem; background: var(--sunk); border-radius: 10px; padding: 12px; margin: 0; overflow-wrap: anywhere; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
-.row:first-child { border-top: 0; }
-.row .meta { color: var(--muted); font-size: 0.82rem; }
-.company { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; width: 100%; }
-.company .count { font-family: var(--font-data); font-weight: 700; color: var(--accent-ink); }
-.skeleton { height: 128px; border-radius: var(--radius); background: var(--sunk); }
-.empty { color: var(--muted); padding: 24px 0; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; z-index: 20; max-width: calc(100% - 32px); }
-.auth { max-width: 440px; margin: 6vh auto 0; }
-
-details.sector { border-top: 1px solid var(--line); }
-details.sector > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding: 14px 4px; cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
-details.sector > summary::-webkit-details-marker { display: none; }
-details.sector > summary::after { content: "▸"; color: var(--muted); transition: transform 0.15s; }
-details.sector[open] > summary::after { transform: rotate(90deg); }
-.sector-name { flex: 1; }
-.sector-count { font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); font-weight: 500; }
-.sector-body { padding-bottom: 14px; }
-.sector-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-.sector-chips button { white-space: nowrap; }
-.file-drop { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.skills { display: flex; flex-wrap: wrap; gap: 6px; }
-.privacy-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
-.privacy-list li::marker { color: var(--good); }
-@media (min-width: 900px) {
-  .sector-body .grid { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
-  main .wrap { padding-block: 26px 64px; }
-}
-@media (max-width: 480px) {
-  .app-tools { grid-template-columns: 1fr; }
-  .rank { font-size: 1.6rem; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="backdrop" aria-hidden="true"><div class="dots"></div><div class="orbit o1"></div><div class="orbit o2"></div><div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div></div>
+
 <header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <h1>Fit<span>Five</span></h1>
-      <div class="who" id="who" hidden><span class="email" id="who-email"></span><button class="linkish" id="signout" type="button">Sign out</button></div>
-    </div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>
-      <button class="tab" role="tab" id="tab-today" data-view="today">Today</button>
-      <button class="tab" role="tab" id="tab-jobs" data-view="jobs">All jobs<span class="n" id="n-jobs"></span></button>
-      <button class="tab" role="tab" id="tab-applied" data-view="applied">My applications<span class="n" id="n-applied"></span></button>
-      <button class="tab" role="tab" id="tab-profile" data-view="profile">Profile</button>
-    </nav>
+  <a class="brand" href="#today" aria-label="FitFive home"><span class="logo" aria-hidden="true">5</span><span class="word">Fit<b>Five</b></span></a>
+  <div class="who" id="who" hidden>
+    <span class="avatar" id="who-avatar" aria-hidden="true"></span>
+    <span class="email" id="who-email"></span>
+    <button class="linkish" id="signout" type="button">Sign out</button>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
-    <section id="view-loading"><div class="skeleton"></div><div class="skeleton"></div></section>
+<nav class="nav" id="tabs" aria-label="Sections" hidden>
+  <button class="tab" id="tab-today" data-view="today" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <span>Today</span></button>
+  <button class="tab" id="tab-jobs" data-view="jobs" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12.5h18"/></svg>
+    <span>Jobs</span><i class="n" id="n-jobs"></i></button>
+  <button class="tab" id="tab-applied" data-view="applied" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 11l2 2 4-4M8.5 17h7"/></svg>
+    <span>Tracker</span><i class="n" id="n-applied"></i></button>
+  <button class="tab" id="tab-resume" data-view="resume" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+    <span>Resume</span></button>
+  <button class="tab" id="tab-alerts" data-view="alerts" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+    <span>Alerts</span></button>
+  <button class="tab" id="tab-privacy" data-view="privacy" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span>Privacy</span></button>
+  <button class="tab" id="tab-profile" data-view="profile" aria-selected="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <span>Profile</span></button>
+</nav>
 
-    <section id="view-auth" hidden>
-      <form class="panel auth" id="auth-form" novalidate>
+<main>
+  <section id="view-loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
+
+  <section id="view-auth" hidden>
+    <div class="auth">
+      <div class="auth-hero">
+        <span class="eyebrow"><i></i> Invite-only community</span>
+        <h1>Five jobs that <em>fit you</em>, every morning.</h1>
+        <p>FitFive searches hundreds of company career pages overnight and hands you the five best matches. Whether it's your first job or your next big move, FitFive helps you find work that fits.</p>
+        <ul class="perks">
+          <li><span>☀</span>Fresh picks by 7 am</li>
+          <li><span>◎</span>Fit score out of 100</li>
+          <li><span>🔒</span>Private by design</li>
+        </ul>
+        <div class="demo" aria-hidden="true">
+          <div class="demo-card d1"><span class="d-rank">1</span><span class="d-text"><b>Account Executive</b><small>Northwind · Bengaluru</small></span><span class="d-fit" style="--s:92"><b>92</b></span></div>
+          <div class="demo-card d2"><span class="d-rank">2</span><span class="d-text"><b>Customer Success Associate</b><small>Lumen Labs · Remote</small></span><span class="d-fit" style="--s:84"><b>84</b></span></div>
+          <div class="demo-card d3"><span class="d-rank">3</span><span class="d-text"><b>Business Development Rep</b><small>Acme · Mumbai</small></span><span class="d-fit" style="--s:77"><b>77</b></span></div>
+          <span class="demo-badge">✓ Applied</span>
+        </div>
+      </div>
+      <form class="card auth-card glass" id="auth-form" novalidate>
+        <span class="logo big" aria-hidden="true">5</span>
         <h2 id="auth-title">Sign in</h2>
-        <p id="auth-sub">Five jobs that fit you, every morning.</p>
-        <div class="seg" role="group" aria-label="Sign in or create account">
+        <p class="muted" id="auth-sub">Five jobs that fit you, every morning.</p>
+        <div class="seg slider" id="auth-seg" role="group" aria-label="Sign in or create account">
           <button type="button" id="mode-signin" aria-pressed="true">I have an account</button>
           <button type="button" id="mode-signup" aria-pressed="false">First time here</button>
         </div>
@@ -218,46 +93,67 @@ details.sector[open] > summary::after { transform: rotate(90deg); }
         <div class="field" id="code-field" hidden><label for="auth-code">Invite code</label><input id="auth-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 7F3A9C21">
           <div class="hint">From the person who invited you. It only works with the email they invited.</div></div>
         <div class="formerr" id="auth-error" role="alert"></div>
-        <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+        <button class="btn primary wide" type="submit" id="auth-submit">Sign in</button>
       </form>
-    </section>
+    </div>
+  </section>
 
-    <section id="view-claim" hidden>
-      <form class="panel auth" id="claim-form" novalidate>
-        <h2>Enter your invite code</h2>
-        <p>You're signed in as <b id="claim-email"></b>, but this account hasn't joined yet. Enter the code from the person who invited you.</p>
-        <div class="field"><label for="claim-code">Invite code</label><input id="claim-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-        <div class="formerr" id="claim-error" role="alert"></div>
-        <button class="btn primary" type="submit">Join</button>
-      </form>
-    </section>
+  <section id="view-claim" hidden>
+    <form class="card auth-card solo" id="claim-form" novalidate>
+      <h2>Enter your invite code</h2>
+      <p class="muted">You're signed in as <b id="claim-email"></b>, but this account hasn't joined yet. Enter the code from the person who invited you.</p>
+      <div class="field"><label for="claim-code">Invite code</label><input id="claim-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+      <div class="formerr" id="claim-error" role="alert"></div>
+      <button class="btn primary wide" type="submit">Join</button>
+    </form>
+  </section>
 
-    <section id="view-today" hidden><div class="list" id="today-body"></div></section>
+  <section id="view-today" hidden><div class="stack" id="today-body"></div></section>
 
-    <section id="view-jobs" hidden>
-      <div class="filters">
-        <div class="seg" id="jobs-mode" role="group" aria-label="Show">
-          <button type="button" data-m="jobs" aria-pressed="true">Jobs</button>
-          <button type="button" data-m="companies" aria-pressed="false">Companies hiring</button>
-        </div>
+  <section id="view-jobs" hidden>
+    <div class="page-head"><h2>All jobs</h2><p class="muted">Every open role that matches your job titles, grouped by sector.</p></div>
+    <div class="toolbar">
+      <div class="seg" id="jobs-mode" role="group" aria-label="Show">
+        <button type="button" data-m="jobs" aria-pressed="true">Jobs</button>
+        <button type="button" data-m="companies" aria-pressed="false">Companies hiring</button>
       </div>
-      <div class="filters">
-        <div class="seg" id="job-filter" role="group" aria-label="Filter">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="fav" aria-pressed="false">★ Favourites</button>
-          <button type="button" data-f="city" aria-pressed="false" id="f-city-btn">My city</button>
-          <button type="button" data-f="remote" aria-pressed="false">Remote</button>
-          <button type="button" data-f="new" aria-pressed="false">Not acted on</button>
-        </div>
-        <input class="search" id="job-search" type="search" placeholder="Search company or title" aria-label="Search company or title">
-      </div>
-      <div class="list" id="jobs-body"></div>
-    </section>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="job-search" type="search" placeholder="Search company or title" aria-label="Search company or title"></label>
+    </div>
+    <div class="seg pills" id="job-filter" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="fav" aria-pressed="false">★ Favourites</button>
+      <button type="button" data-f="city" aria-pressed="false" id="f-city-btn">My city</button>
+      <button type="button" data-f="remote" aria-pressed="false">Remote</button>
+      <button type="button" data-f="new" aria-pressed="false">Not acted on</button>
+    </div>
+    <div class="stack" id="jobs-body"></div>
+  </section>
 
-    <section id="view-applied" hidden><div class="list" id="applied-body"></div></section>
+  <section id="view-applied" hidden>
+    <div class="page-head"><h2>Application tracker</h2><p class="muted">Everything you saved or applied to, with status and notes.</p></div>
+    <div class="stack" id="applied-body"></div>
+  </section>
 
-    <section id="view-profile" hidden><div class="list narrow" id="profile-body"></div></section>
-  </div>
+  <section id="view-resume" hidden>
+    <div class="page-head"><h2>Your resume</h2><p class="muted">Optional. Add it to get a fit score out of 100 on every job.</p></div>
+    <div class="stack narrow" id="resume-body"></div>
+  </section>
+
+  <section id="view-alerts" hidden>
+    <div class="page-head"><h2>Notifications</h2><p class="muted">A morning nudge with your best pick of the day.</p></div>
+    <div class="stack narrow" id="alerts-body"></div>
+  </section>
+
+  <section id="view-privacy" hidden>
+    <div class="page-head"><h2>Your data &amp; privacy</h2><p class="muted">What we keep, who can see it, and how to take it all back.</p></div>
+    <div class="stack narrow" id="privacy-body"></div>
+  </section>
+
+  <section id="view-profile" hidden>
+    <div class="page-head"><h2>Profile</h2><p class="muted">Where you want to work and which roles to look for.</p></div>
+    <div class="stack narrow" id="profile-body"></div>
+  </section>
 </main>
 <dialog id="job-dialog" aria-labelledby="job-dialog-title"><div id="job-dialog-body"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
