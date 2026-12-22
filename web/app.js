@@ -96,7 +96,7 @@
     $("auth-title").textContent = m === "signup" ? "Create your account" : "Sign in";
     $("auth-sub").textContent = m === "signup"
       ? "Use the email you were invited with, choose a password, and enter your invite code."
-      : "Five jobs worth applying to, every morning.";
+      : "Five jobs that fit you, every morning.";
     $("auth-submit").textContent = m === "signup" ? "Create account" : "Sign in";
     $("auth-password").autocomplete = m === "signup" ? "new-password" : "current-password";
     $("auth-error").textContent = "";
